@@ -1,0 +1,125 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Window
+
+ApplicationWindow {
+    id: root
+    visible: true
+    width: 400
+    height: 600
+    minimumWidth: 350
+    minimumHeight: 500
+    title: "Scopic AI - Modern Layout"
+    color: "#f0f2f5"
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: 20
+        spacing: 15
+
+        // HEADER
+        Rectangle {
+            Layout.fillWidth: true
+            implicitHeight: 100
+            color: "white"
+            radius: 12
+            border.color: "#dce0e4"
+
+            Column {
+                anchors.centerIn: parent
+                spacing: 5
+                Text {
+                    text: "AI Image Processor"
+                    font.bold: true
+                    font.pixelSize: 22
+                    anchors.horizontalCenter: parent
+                    renderType: Text.NativeRendering
+                }
+                Text {
+                    text: "Status: " + (counterBackend.count > 0 ? "Active" : "Ready")
+                    color: "gray"
+                    font.pixelSize: 14
+                    anchors.horizontalCenter: parent
+                    renderType: Text.NativeRendering
+                }
+            }
+        }
+
+        // CENTER CONTENT
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            color: "white"
+            radius: 12
+            border.color: "#dce0e4"
+
+            Column {
+                anchors.centerIn: parent
+                spacing: 10
+                Text {
+                    text: counterBackend.count
+                    font.bold: true
+                    font.pixelSize: 80
+                    color: "#007bff"
+                    anchors.horizontalCenter: parent
+                    renderType: Text.NativeRendering
+                }
+                Text {
+                    text: "Images Processed"
+                    color: "#8a8d91"
+                    font.pixelSize: 16
+                    anchors.horizontalCenter: parent
+                    renderType: Text.NativeRendering
+                }
+            }
+        }
+
+        // BUTTONS
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 50
+            spacing: 10
+
+            Button {
+                id: resetBtn
+                text: "Reset"
+                Layout.fillWidth: true
+                Layout.preferredHeight: 45
+                onClicked: counterBackend.reset() // Sekarang sudah ada fungsinya
+
+                background: Rectangle {
+                    color: resetBtn.down ? "#eee" : "white"
+                    border.color: "#ccc"
+                    radius: 8
+                }
+                contentItem: Text {
+                    -text: resetBtn.text
+                    font.bold: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+            }
+
+            Button {
+                id: processBtn
+                text: "Process"
+                Layout.fillWidth: true
+                Layout.preferredHeight: 45
+                onClicked: counterBackend.increment()
+
+                background: Rectangle {
+                    color: processBtn.down ? "#0056b3" : "#007bff"
+                    radius: 8
+                }
+                contentItem: Text {
+                    text: processBtn.text
+                    color: "white"
+                    font.bold: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+            }
+        }
+    }
+}
